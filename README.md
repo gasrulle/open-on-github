@@ -1,47 +1,40 @@
 # Open on GitHub
 
-[![Visual Studio Marketplace Version](https://img.shields.io/visual-studio-marketplace/v/gasrulle.open-on-github-scm)](https://marketplace.visualstudio.com/items?itemName=gasrulle.open-on-github-scm)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+Jump from VS Code to your repository on GitHub in one click.
 
-![Open on GitHub](resources/hero.png)
+[![Version](https://vsmarketplacebadges.dev/version/gasrulle.open-on-github-scm.svg)](https://marketplace.visualstudio.com/items?itemName=gasrulle.open-on-github-scm) [![Installs](https://vsmarketplacebadges.dev/installs/gasrulle.open-on-github-scm.svg)](https://marketplace.visualstudio.com/items?itemName=gasrulle.open-on-github-scm) [![Rating](https://vsmarketplacebadges.dev/rating-star/gasrulle.open-on-github-scm.svg)](https://marketplace.visualstudio.com/items?itemName=gasrulle.open-on-github-scm)
 
-Quickly open your GitHub repository's **Code**, **Issues**, **Pull Requests**, and **Actions** pages directly from the Source Control view in VS Code.
+![The GitHub button in the Source Control view, with its menu open](resources/hero.png)
 
-## Features
+Open on GitHub puts a GitHub button in the Source Control view. Click it to open your repository's code, issues, pull requests or Actions in your browser. No copying remote URLs, no searching for the right tab.
 
-- Adds a **GitHub** submenu (with the `$(github)` icon) to the Source Control title bar
-- One-click access to four key GitHub pages:
-  - **Code** — opens the current branch if it exists on `origin`, otherwise the repository home page
-  - **Issues** — opens the issues tab
-  - **Pull Requests** — opens the pull requests tab
-  - **Actions** — opens the GitHub Actions tab
-- Automatically reads the `origin` remote URL from your repository
-- Supports both SSH and HTTPS remote formats
-- Supports multi-repository workspaces using the selected Source Control repository, with a repository picker when the choice is ambiguous
+## One Click to the Page You Need
 
-## Usage
+- **Code** opens the branch you are working on, so you see the same code on GitHub that you have in front of you. If the branch hasn't been pushed yet, you land on the repository's home page instead of a 404.
+- **Issues** opens the repository's issues.
+- **Pull Requests** opens the pull requests, ready to review or to start a new one.
+- **Actions** opens GitHub Actions, so you can check on your builds right after you push.
 
-1. Open a project that has a GitHub remote configured
-2. Navigate to the **Source Control** view
-3. Click the **GitHub** icon in the title bar
-4. Select **Code**, **Issues**, **Pull Requests**, or **Actions**
+## Fits the Way You Work
 
-Your default browser will open the corresponding GitHub page.
+- **Nothing to set up.** Install it and the button is there. There are no settings to configure.
+- **Stays out of the way.** The button appears only when your workspace has a GitHub repository.
+- **SSH or HTTPS.** Works whichever way you cloned the repository.
+- **Many repositories in one workspace.** Each repository's GitHub button opens that repository. When it isn't clear which one you mean, you pick it from a list.
 
-In a workspace with multiple repositories, a repository's own GitHub menu always targets that repository. Commands without repository context use the selected Source Control repository. If multiple GitHub repositories are selected, or none is selected and multiple GitHub repositories are available, you will be prompted to choose one. A selected repository without a GitHub `origin` shows a warning instead of opening a different repository.
+## Getting Started
+
+1. Install Open on GitHub.
+2. Open a folder that is a Git repository cloned from GitHub.
+3. In the Source Control view, click the GitHub icon in the title bar and choose **Code**, **Issues**, **Pull Requests** or **Actions**.
+
+The page opens in your default browser.
 
 ## Requirements
 
-- A Git repository with a GitHub `origin` remote
+- Visual Studio Code 1.103 or newer.
+- A Git repository whose `origin` remote points to github.com.
 
-## Extension Settings
+## Feedback
 
-This extension has no configurable settings.
-
-## License
-
-[MIT](LICENSE)
-
-## Reporting Issues
-
-Use the [issue forms](https://github.com/gasrulle/open-on-github/issues/new/choose) to report a bug, request a feature, or ask a question. Keep separate bugs and feature requests in separate issues. For bugs, include your VS Code and extension versions, workspace layout, command entry point, and reproduction steps. Remove credentials and private repository information from remote URLs, logs, and screenshots.
+Found a bug or have an idea? [Open an issue](https://github.com/gasrulle/open-on-github/issues/new/choose) and let us know.

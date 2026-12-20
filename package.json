@@ -1,7 +1,7 @@
 {
     "name": "open-on-github-scm",
     "displayName": "Open on GitHub SCM",
-    "description": "Quickly open your GitHub repository's Code, Pull Requests, and Actions pages directly from the Source Control view.",
+    "description": "Open your GitHub repository's code, issues, pull requests and Actions in one click from the Source Control view.",
     "version": "0.0.8",
     "publisher": "Gasrulle",
     "icon": "resources/icon.png",
@@ -28,6 +28,7 @@
         "github",
         "git",
         "source control",
+        "issues",
         "pull requests",
         "actions",
         "open on github",
