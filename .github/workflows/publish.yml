@@ -96,9 +96,12 @@ jobs:
           if-no-files-found: error
 
       # Publishes the file packaged above (--packagePath: vsce does not repackage).
+      # --skip-duplicate: the Marketplace query in "Check the registries" can lag a few minutes behind a
+      # publish, so a push soon after a release may still see the version as missing. vsce then skips
+      # the version that already exists instead of failing the run.
       - name: Publish to the Visual Studio Marketplace
         if: env.PUBLISH == 'true' && steps.registry.outputs.marketplace == 'missing'
         env:
           VERSION: ${{ steps.registry.outputs.version }}
-        run: npx vsce publish --oidc --packagePath "open-on-github-scm-v${VERSION}.vsix"
+        run: npx vsce publish --oidc --skip-duplicate --packagePath "open-on-github-scm-v${VERSION}.vsix"
 
