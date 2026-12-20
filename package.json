@@ -2,7 +2,7 @@
     "name": "open-on-github-scm",
     "displayName": "Open on GitHub SCM",
     "description": "Open your GitHub repository's code, issues, pull requests and Actions in one click from the Source Control view.",
-    "version": "0.0.9",
+    "version": "0.0.10",
     "publisher": "Gasrulle",
     "icon": "resources/icon.png",
     "license": "MIT",

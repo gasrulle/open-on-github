@@ -2,6 +2,12 @@
 
 All notable changes to Open on GitHub are listed here.
 
+## [0.0.10] - 2026-12-20
+
+### Changed
+
+- The extension's Marketplace page now shows an animated demo of the GitHub menu, including **Issues**
+
 ## [0.0.9] - 2026-12-20
 
 ### Changed
