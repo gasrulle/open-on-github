@@ -4,7 +4,7 @@ Jump from VS Code to your repository on GitHub in one click.
 
 [![Version](https://vsmarketplacebadges.dev/version/gasrulle.open-on-github-scm.svg)](https://marketplace.visualstudio.com/items?itemName=gasrulle.open-on-github-scm) [![Installs](https://vsmarketplacebadges.dev/installs/gasrulle.open-on-github-scm.svg)](https://marketplace.visualstudio.com/items?itemName=gasrulle.open-on-github-scm) [![Rating](https://vsmarketplacebadges.dev/rating-star/gasrulle.open-on-github-scm.svg)](https://marketplace.visualstudio.com/items?itemName=gasrulle.open-on-github-scm)
 
-![The GitHub button in the Source Control view, with its menu open](resources/hero.png)
+![Clicking the GitHub button in the Source Control view opens a menu with Code, Issues, Pull Requests and Actions](resources/hero.gif)
 
 Open on GitHub puts a GitHub button in the Source Control view. Click it to open your repository's code, issues, pull requests or Actions in your browser. No copying remote URLs, no searching for the right tab.
 

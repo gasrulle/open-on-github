@@ -16,3 +16,4 @@ package-lock.json
 !dist/extension.js
 *.vsix
 resources/icon.svg
+resources/hero.gif

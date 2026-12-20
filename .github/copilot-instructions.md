@@ -23,7 +23,7 @@ open-on-github/
 │   ├── extensions.json   # Recommended extensions for contributors
 │   ├── launch.json       # Extension Host debug config
 │   └── tasks.json        # Watch & package tasks
-├── resources/            # Extension icon assets (icon.png, icon.svg, hero.png)
+├── resources/            # Extension icon assets (icon.png, icon.svg) and the README hero.gif
 ├── scripts/
 │   └── package.js        # VSIX packaging script (uses @vscode/vsce)
 ├── src/
