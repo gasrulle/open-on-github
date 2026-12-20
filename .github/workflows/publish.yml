@@ -1,0 +1,104 @@
+name: Publish
+
+# Publishes the extension to the Visual Studio Marketplace with no stored token: `vsce publish --oidc`
+# through the Gasrulle publisher's Trusted Publishing policy (owner gasrulle, repository open-on-github,
+# workflow publish.yml, no environment). The policy names this file, so it must not be renamed.
+#
+# When it runs:
+# - Automatically on every push to main that changes package.json (a merged version bump).
+#   It publishes package.json's version when the Marketplace does not have it yet, so a push that
+#   does not change the version publishes nothing, and a run that failed half way can be rerun safely.
+# - By hand (Actions → Publish → Run workflow). dry_run (the default) checks, tests, packages and
+#   uploads the VSIX and skips the publish step. Publishing only ever happens from main.
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ package.json ]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Check, test and package only; skip the publish step.'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Publish on a push to main, or on a dispatch from main with dry_run unticked.
+      PUBLISH: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.dry_run == false) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Type check and lint
+        run: npm run check-types && npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Check the registries
+        id: registry
+        run: node scripts/registry-status.mjs
+
+      # vsce runs vscode:prepublish (the production esbuild bundle) before packaging.
+      - name: Package VSIX
+        env:
+          VERSION: ${{ steps.registry.outputs.version }}
+        run: npx vsce package --out "open-on-github-scm-v${VERSION}.vsix"
+
+      - name: Summary
+        env:
+          VERSION: ${{ steps.registry.outputs.version }}
+          MARKETPLACE: ${{ steps.registry.outputs.marketplace }}
+        run: |
+          plan() { if [ "$1" = "published" ]; then echo "already published, skipped"; elif [ "$PUBLISH" = "true" ]; then echo "publishing"; else echo "missing (dry run, not published)"; fi; }
+          {
+            echo "## 📦 open-on-github-scm-v${VERSION}.vsix"
+            echo ""
+            echo "| Registry | ${VERSION} |"
+            echo "|---|---|"
+            echo "| Visual Studio Marketplace | $(plan "$MARKETPLACE") |"
+            echo ""
+            echo '```text'
+            sha256sum "open-on-github-scm-v${VERSION}.vsix"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload VSIX
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vsix
+          path: open-on-github-scm-v${{ steps.registry.outputs.version }}.vsix
+          if-no-files-found: error
+
+      # Publishes the file packaged above (--packagePath: vsce does not repackage).
+      - name: Publish to the Visual Studio Marketplace
+        if: env.PUBLISH == 'true' && steps.registry.outputs.marketplace == 'missing'
+        env:
+          VERSION: ${{ steps.registry.outputs.version }}
+        run: npx vsce publish --oidc --packagePath "open-on-github-scm-v${VERSION}.vsix"
+

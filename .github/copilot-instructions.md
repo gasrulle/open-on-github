@@ -108,6 +108,12 @@ All extension logic lives in `src/extension.ts`. Keep the extension small and fo
 - The VSIX is created via `scripts/package.js` using `@vscode/vsce`.
 - `.vscodeignore` excludes source files, configs, dev artifacts, and `.github/` from the packaged extension — only `dist/extension.js`, `resources/` assets, `package.json`, `README.md`, `CHANGELOG.md`, and `LICENSE` are included.
 
+## Publishing
+
+- `.github/workflows/publish.yml` publishes to the Visual Studio Marketplace (`vsce publish --oidc`) through Trusted Publishing, with no stored token. Open VSX is not used yet. The trusted publisher names the file `publish.yml`, so do not rename it.
+- It runs on every push to `main` that changes `package.json`, and publishes `package.json`'s version when the Marketplace does not have it yet (`scripts/registry-status.mjs`). To release, bump `version` (and `CHANGELOG.md`) and merge.
+- A manual run (Actions → Publish → Run workflow) is a dry run by default: it checks, tests, packages and uploads the VSIX without publishing.
+
 ## Dependency Upgrade Notes
 
 ### ESLint v10 — completed (as of Jun 2026)
