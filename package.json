@@ -2,7 +2,7 @@
     "name": "open-on-github-scm",
     "displayName": "Open on GitHub SCM",
     "description": "Open your GitHub repository's code, issues, pull requests and Actions in one click from the Source Control view.",
-    "version": "0.0.8",
+    "version": "0.0.9",
     "publisher": "Gasrulle",
     "icon": "resources/icon.png",
     "license": "MIT",
@@ -110,12 +110,12 @@
     },
     "devDependencies": {
         "@types/node": "22.x",
-        "@types/vscode": "^1.103.0",
+        "@types/vscode": "~1.103.0",
         "@vscode/vsce": "^4.1.1",
-        "esbuild": "^0.28.1",
-        "eslint": "^10.6.0",
-        "npm-run-all2": "^8.0.4",
+        "esbuild": "^0.28.2",
+        "eslint": "^10.17.0",
+        "npm-run-all2": "^9.1.0",
         "typescript": "^6.0.3",
-        "typescript-eslint": "^8.62.1"
+        "typescript-eslint": "^8.76.0"
     }
 }

@@ -6,6 +6,7 @@ src/**
 scripts/**
 dist/**/*.map
 .gitignore
+.nvmrc
 .vscodeignore
 esbuild.js
 tsconfig.json
