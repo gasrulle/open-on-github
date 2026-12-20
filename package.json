@@ -117,5 +117,9 @@
         "npm-run-all2": "^9.1.0",
         "typescript": "^6.0.3",
         "typescript-eslint": "^8.76.0"
+    },
+    "allowScripts": {
+        "esbuild": true,
+        "@vscode/vsce-sign": true
     }
 }
