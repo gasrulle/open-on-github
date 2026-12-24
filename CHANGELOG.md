@@ -2,6 +2,12 @@
 
 All notable changes to Open on GitHub are listed here.
 
+## [0.0.12] - 2026-12-24
+
+### Changed
+
+- The extension's Marketplace page now links to its homepage, [gasrulle.dev/open-on-github](https://gasrulle.dev/open-on-github)
+
 ## [0.0.11] - 2026-12-24
 
 ### Changed
