@@ -2,6 +2,12 @@
 
 All notable changes to Open on GitHub are listed here.
 
+## [0.0.11] - 2026-12-24
+
+### Changed
+
+- Maintenance release. The extension works exactly as before
+
 ## [0.0.10] - 2026-12-20
 
 ### Changed
